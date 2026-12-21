@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-
+using UnityEngine.SceneManagement;
 public class Player : MonoBehaviour
 {
     [Header("Movement Settings")]
@@ -189,8 +189,13 @@ public class Player : MonoBehaviour
             key = false;
             Destroy(collision.gameObject);
         }
+        if (collision.gameObject.CompareTag("ChangeGate"))
+        {
+            Debug.Log("Change");
+            SceneManager.LoadScene("BatteryStage");
+        }
     }
-
+    
     // トリガー（すり抜ける設定）に触れたときの判定（汎用アイテムなど）
     private void OnTriggerEnter(Collider other)
     {

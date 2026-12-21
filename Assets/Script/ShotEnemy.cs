@@ -13,9 +13,24 @@ public class ShotEnemy : MonoBehaviour
     public float playerHeightOffset = 1.0f; // ★プレイヤーの狙う高さのオフセット
 
     private float timer = 0f;
+    float knockbackForce = 3f;      // 横に吹っ飛ぶ強さ
+    float knockbackUpForce = 1f;    // 上に少し浮かせる強さ
+    float knockbackDuration = 5f; // 吹っ飛んでから動き出すまでの時間
+    private bool isKnockback = false;
+    private float knockbackTimer = 0f;
+
+    private bool isChasing = false;
+    bool isDead;
+    public Rigidbody rb;
 
     void Update()
     {
+        if (isDead)
+        {
+            return;
+        }
+        if (!isKnockback)
+        {
         if (player == null) return;
 
         // プレイヤーとの距離を計算
@@ -69,5 +84,29 @@ public class ShotEnemy : MonoBehaviour
 
         // 弾を生成
         Instantiate(bulletPrefab, spawnPos, spawnRotation);
+    }
+    }
+    public void Damage(){
+        if (rb != null && player != null)
+        {
+            isDead=false;
+            // ノックバック開始
+            isKnockback = true;
+            knockbackTimer = knockbackDuration;
+
+            // プレイヤーから離れる向き（後ろ方向）を計算
+            Vector3 knockbackDir = (transform.position - player.position).normalized;
+            knockbackDir.y = 0f; // 上下方向をいったんリセット
+
+            // 連続で当たったときに吹っ飛びが加速しすぎないよう、今の速度をリセット
+            rb.linearVelocity = Vector3.zero; // 古いUnityの場合は rb.velocity = Vector3.zero;
+
+            // 斜め上に吹っ飛ばす力を加える
+            Vector3 force = knockbackDir * knockbackForce + Vector3.up * knockbackUpForce;
+            rb.AddForce(force, ForceMode.Impulse);
+        }
+              
+              Destroy(this.gameObject,1.0f); // 敵を倒す
+
     }
 }

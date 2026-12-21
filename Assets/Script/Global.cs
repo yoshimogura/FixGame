@@ -55,4 +55,5 @@ public class Global : MonoBehaviour
             HPText.text = $"{PlayerHP.hp}%";
         }
     }
+    
 }

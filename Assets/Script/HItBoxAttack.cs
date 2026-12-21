@@ -11,10 +11,11 @@ public class HItBoxAttack : MonoBehaviour
     }
         void OnTriggerEnter(Collider other)
     {
-        if (other.CompareTag("Enemy"))
+        Enemy enemy = other.GetComponentInParent<Enemy>();
+
+        if (enemy != null)
         {
-            Debug.Log("殴った");
-            Destroy(other.gameObject); // 敵を倒す
+            enemy.Damage();
         }
     }
 
